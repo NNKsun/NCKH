@@ -1,0 +1,316 @@
+<body>
+<!-- ===== SVG defs & icons ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wave" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.075" numOctaves="2" seed="4" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.012 0.075;0.02 0.095;0.012 0.075" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#E5B324"/><stop offset="1" stop-color="#a97a0e"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5393f"/><stop offset="1" stop-color="#9c1a20"/></linearGradient>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#E5B324" stop-opacity=".55"/><stop offset="1" stop-color="#E5B324" stop-opacity="0"/></radialGradient>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 8c-3-1-4-3-4-5 3 1 4 3 4 5Zm0 0c3-1 4-3 4-5-3 1-4 3-4 5Zm0 5c-3-1-4-3-4-5 3 1 4 3 4 5Zm0 0c3-1 4-3 4-5-3 1-4 3-4 5Zm0 5c-3-1-4-3-4-5 3 1 4 3 4 5Zm0 0c3-1 4-3 4-5-3 1-4 3-4 5Z"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="i-wood" viewBox="0 0 24 24"><path d="M12 22v-7M7 15h10a4 4 0 0 0 0-8 5 5 0 0 0-10 0 4 4 0 0 0 0 8Z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-5.5a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 1 0 5H8M12 6v2m0 10v2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 0 1 3.2-2.4L8 15"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== splash ===== -->
+<div id="amb" aria-hidden="true"></div>
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="sdrum" id="sDrum"></div>
+  <div class="slang"><button class="ib lang" data-act="lang" aria-label="Language"><span data-l="vi" class="on">VI</span><span data-l="en">EN</span></button></div>
+  <div class="sin">
+    <div class="eyebrow" data-i="s.eye">Múa rối nước · Việt Nam</div>
+    <h1>Thủy Đình</h1>
+    <div class="ent">
+    <p data-i="s.p">Bước vào ngôi nhà rối giữa hồ. Khi bạn chạm vào, một khúc nhạc dân gian không lời sẽ vang lên trên mặt nước.</p>
+    <div class="row2">
+      <button class="btn red pulse" id="enter"><svg viewBox="0 0 24 24"><use href="#i-vol"/></svg><span data-i="s.enter">Bước vào thủy đình</span></button>
+    </div>
+    <button class="skip" id="enterMute" data-i="s.mute">Vào không có nhạc</button>
+  
+    </div>
+  </div>
+  <div class="pmark" aria-hidden="true">Thủy Đình<br>Water puppetry · VN</div>
+  <div class="pcount" id="pcount" aria-hidden="true">000</div>
+</div>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="ib dt-x" id="dtX" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <div class="dt-in">
+    <div class="dt-art" id="dtArt" role="img"></div>
+    <div class="dt-tx">
+      <div class="dt-k" id="dtK"></div>
+      <h2 id="dtT"></h2>
+      <p class="lead" id="dtD"></p>
+      <p id="dtL"></p>
+      <div class="dt-h" data-i="st.see">Nhìn gì · Nghe gì</div>
+      <ul id="dtSee"></ul>
+      <div class="dt-act">
+        <button class="ib" id="dtPrev" aria-label="Prev"><svg><use href="#i-left"/></svg></button>
+        <button class="ib" id="dtNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+        <button class="btn gold" id="dtAsk"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg><span data-i="st.ask">Hỏi chú Tễu</span></button>
+        <a class="btn" href="#shows" data-go="shows"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg><span data-i="a.cta2">Xem lịch diễn</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="rip" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"></div>
+
+<!-- ===== top ===== -->
+<div class="top">
+  <div class="strip" aria-hidden="true">
+    <span>GMT+7::<b id="clock">--:--:--</b></span>
+    <span>FPS::<b id="fps">60</b></span>
+    <span class="hide-sm"><span class="dot"></span>THỦY ĐÌNH::<b>ON</b></span>
+    <span class="sp"></span>
+    <span class="hide-sm" id="stBook">LỊCH::<b>T11/2026</b></span>
+    <span id="stMusic">NHẠC::<b>OFF</b></span>
+  </div>
+  <div class="bar">
+    <a class="brand mlogo" href="#about" data-go="about" aria-label="Thủy Đình"><span class="c">T</span><span class="o">Đ</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about" data-go="about" data-i="nav.about">Giới thiệu</a>
+      <a href="#stories" data-go="stories" data-i="nav.stories">Câu chuyện</a>
+      <a href="#teu" data-go="teu" data-i="nav.teu">Chú Tễu</a>
+      <a href="#shows" data-go="shows" data-i="nav.shows">Lịch diễn</a>
+      <div class="sheet-meta">
+        <div class="pills"><span class="pill">GMT+7::<b class="m-clock">--:--</b></span><span class="pill">FPS::<b class="m-fps">60</b></span><span class="pill">NHẠC::<b class="m-mu">OFF</b></span></div>
+        <button class="pcard" data-act="music" type="button"><span class="dot"></span><span><b data-i="pr.t">Bạn ở thủy đình</b><small class="m-time">00:00</small></span><span class="pc-r" data-i="m.tog">Bật / tắt nhạc</span></button>
+      </div>
+    </nav>
+    <div class="ctl">
+      <button class="ib" data-act="pal" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <div class="seg" role="group" aria-label="Theme"><button data-act="theme-light" aria-label="Light"><svg><use href="#i-sun"/></svg></button><button data-act="theme-dark" aria-label="Dark"><svg><use href="#i-moon"/></svg></button></div>
+      <button class="ib lang" data-act="lang" aria-label="Language / Ngôn ngữ"><span data-l="vi" class="on">VI</span><span data-l="en">EN</span></button>
+      <button class="ib mu" data-act="music" aria-label="Music" id="muBtn"><svg class="mi"><use href="#i-mute"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+      <button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ================= ABOUT ================= -->
+<section class="page" id="p-about">
+  <section class="fhero" id="fhero">
+    <div class="fh-head">
+      <h1 data-ih="a.h1">Múa rối nước<br><em>hồn lúa trên mặt hồ</em></h1>
+      <div class="eyebrow" data-i="a.eye">Di sản sống · Từ thế kỷ XII</div>
+    </div>
+    <div class="fh-cards" id="fhCards" aria-hidden="true"></div>
+    <div class="fh-center">
+      <div class="fh-main" id="fhMain"><div class="fh-art" id="fhArt" role="img"></div></div>
+      <div class="fh-no"><span>N°</span><span class="roll" id="fhNo"><i>01</i></span><span class="of" id="fhOf">/ 06</span></div>
+      <h2 class="fh-title" id="fhTitle"></h2>
+      <div class="fh-pills" id="fhPills"></div>
+      <a class="btn gold" id="fhGo" href="#stories"><span data-i="a.view">Xem tích trò</span><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+      <div class="fh-dots" id="fhDots" role="tablist"></div>
+    </div>
+  </section>
+
+  <div class="wrap sec fh-lead">
+    <div class="drumbg" id="heroDrum"></div>
+    <p class="lead" data-i="a.lead">Nghệ thuật sân khấu dân gian sinh ra từ những thửa ruộng ngập nước của đồng bằng Bắc Bộ: mặt nước là sân khấu, những con rối gỗ sơn thếp biết kể chuyện làng.</p>
+    <div class="row2">
+      <a class="btn red" href="#stories" data-go="stories"><span data-i="a.cta1">Khám phá câu chuyện</span><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+      <a class="btn gold" href="#shows" data-go="shows"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg><span data-i="a.cta2">Xem lịch diễn</span></a>
+    </div>
+    <div class="scene" id="scene" role="img" aria-label="Rước kiệu"></div>
+    <div class="cap"><span class="mono" data-i="a.capk">CẢNH::RƯỚC KIỆU</span><span data-i="a.cap">Cờ nheo đỏ dẫn đầu, theo sau là người chắp tay tươi cười, người rước cờ hội ngũ sắc, người đội mâm lễ vật, và cuối đoàn là chiếc kiệu sơn son chạm trổ trôi trên mặt hồ tối, bóng đổ lung linh trên nước.</span></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="eyebrow reveal" data-i="a.s1eye">Ba lớp di sản</div>
+    <h2 class="reveal" style="margin:16px 0 30px;max-width:18ch" data-ih="a.s1h">Nước, tre và gỗ sung <em>cùng kể chuyện</em></h2>
+    <div class="grid3">
+      <div class="card reveal"><div class="ico"><svg><use href="#i-wheat"/></svg></div><h3 data-i="a.c1h">Văn minh lúa nước</h3><p data-i="a.c1p">Rối nước sinh ra nơi người nông dân vốn đã ngâm mình trong ruộng. Cấy cày, chăn trâu, đánh cá, bắt vịt: đời sống làng quê được kể lại bằng tiếng cười.</p></div>
+      <div class="card reveal"><div class="ico"><svg><use href="#i-waves"/></svg></div><h3 data-i="a.c2h">Thủy đình &amp; sào dây</h3><p data-i="a.c2p">Ngôi nhà rối dựng giữa hồ, sau tấm mành tre. Nghệ nhân đứng trong nước, điều khiển rối bằng sào tre và dây giấu dưới mặt nước, nên rối như tự bơi lội, múa lượn.</p></div>
+      <div class="card reveal"><div class="ico"><svg><use href="#i-wood"/></svg></div><h3 data-i="a.c3h">Gỗ sung &amp; sơn mài</h3><p data-i="a.c3p">Rối được đục từ gỗ sung, loại gỗ nhẹ và chịu nước tốt, rồi phủ sơn, thếp vàng. Màu đỏ son, vàng đồng, xanh ngọc nổi bật trên nền nước tối.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="band reveal" id="riceBand">
+      <div class="txt"><div class="eyebrow" style="color:#E5B324" data-i="a.rk">Đồng ruộng → mặt hồ</div><h2 style="margin-top:12px" data-i="a.rh">Từ thửa ruộng lên sân khấu</h2><p data-i="a.rp">Trước khi là nhân vật, người nông dân đội nón đã cúi xuống cấy từng hàng mạ. Rối nước giữ lại dáng cúi ấy, nhịp tay ấy, trên mặt hồ.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="split">
+      <div class="drumcard reveal" id="drumCard"></div>
+      <div class="reveal">
+        <div class="eyebrow" data-i="a.d_eye">Hoa văn Đông Sơn</div>
+        <h2 style="margin:16px 0 16px" data-ih="a.dh">Trống đồng <em>làm nhịp cho giao diện</em></h2>
+        <p class="lead" data-i="a.dp">Ngôi sao nhiều cánh ở tâm, những vòng chim Lạc bay, dải răng cưa và chấm tròn: hoa văn trống đồng Đông Sơn là mạch nền của trang web này, xoay chậm như vòng quay của mùa vụ.</p>
+        <div class="facts">
+          <div class="fact"><b data-i="a.f1b">Bắc Bộ</b><span data-i="a.f1s">Cái nôi của rối nước</span></div>
+          <div class="fact"><b data-i="a.f2b">Gỗ sung</b><span data-i="a.f2s">Chất liệu truyền thống</span></div>
+          <div class="fact"><b data-i="a.f3b">45 phút</b><span data-i="a.f3s">Một suất diễn tại TP.HCM</span></div>
+          <div class="fact"><b data-i="a.f4b">Live</b><span data-i="a.f4s">Nhạc và lời thoại trực tiếp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="card reveal" style="text-align:center;padding:clamp(34px,6vw,70px)">
+      <h2 data-ih="a.endh">Sẵn sàng ghé <em>thủy đình?</em></h2>
+      <p class="lead" style="margin:14px auto 28px" data-i="a.endp">Xem lịch diễn, giá vé tại TP.HCM, hoặc nhờ chú Tễu dẫn đường.</p>
+      <div class="row2" style="justify-content:center">
+        <a class="btn red" href="#shows" data-go="shows"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg><span data-i="a.cta2">Xem lịch diễn</span></a>
+        <a class="btn gold" href="#teu" data-go="teu"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg><span data-i="a.cta3">Hỏi chú Tễu</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORIES ================= -->
+<section class="page" id="p-stories">
+  <div class="wrap">
+    <div class="stage">
+      <div>
+        <div class="eyebrow" data-i="st.eye">Tích trò &amp; Nhân vật</div>
+        <h1 style="margin:18px 0 18px"><span data-i="st.h1">Tích trò</span><span class="dc">::</span></h1>
+        <p class="lead" data-i="st.lead">Mỗi tích trò là một chương ngắn của đời sống làng quê. Chọn một thẻ để xem chi tiết, hoặc chuyển sang bố cục Vòng và kéo bánh xe để gặp từng nhân vật.</p>
+        <div class="vmode"><span class="k" data-i="st.vm">Bố cục</span>
+          <div class="seg" id="vmode" role="tablist">
+            <button data-vm="grid" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span data-i="st.vm_grid">Lưới</span></button>
+            <button data-vm="list" role="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-i="st.vm_list">Danh sách</span></button>
+            <button data-vm="wheel" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span data-i="st.vm_wheel">Vòng</span></button>
+          </div></div>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="lh"><span id="lhTitle">2026 :: Tích trò</span><span id="lhCount">06</span></div>
+        <ul class="list" id="list"></ul>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div class="dialwrap">
+        <div class="dial" id="dial" tabindex="0" role="listbox" aria-label="Tích trò">
+          <div class="ringbg" id="ringBg"></div>
+          <div id="nodes"></div>
+          <div class="pv" id="pv"><div class="box" id="pvArt"></div><div class="rw" id="pvRefl"></div></div>
+        </div>
+        <div class="info" id="info"></div>
+        <div class="dctl">
+          <button class="ib" id="dPrev" aria-label="Prev"><svg><use href="#i-left"/></svg></button>
+          <span class="hint" data-i="st.hint">Kéo · Cuộn · Chạm</span>
+          <button class="ib" id="dNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+          <button class="btn" id="moreBtn" style="padding:9px 16px;font-size:13.5px;margin-left:8px" data-i="st.more">Chi tiết</button>
+          <button class="btn gold" id="askBtn" style="padding:9px 16px;font-size:13.5px;margin-left:8px"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg><span data-i="st.ask">Hỏi chú Tễu</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="eyebrow reveal" data-i="st.t_eye">Lược sử</div>
+    <h2 class="reveal" style="margin:14px 0 0" data-ih="st.t_h">Gần chín thế kỷ <em>trên mặt nước</em></h2>
+    <div class="tl reveal">
+      <div><div class="y">XI–XII</div><h3 data-i="st.t1h">Thời Lý</h3><p data-i="st.t1p">Rối nước hình thành trong đời sống làng quê đồng bằng sông Hồng. Bia Sùng Thiện Diên Linh (1121) thường được dẫn như một trong những ghi chép sớm nhất.</p></div>
+      <div><div class="y">LÀNG</div><h3 data-i="st.t2h">Phường rối</h3><p data-i="st.t2p">Mỗi làng có phường rối riêng, biểu diễn trên ao làng vào ngày hội, sau vụ mùa. Nghề được truyền trong cộng đồng.</p></div>
+      <div><div class="y">1954 →</div><h3 data-i="st.t3h">Lên sân khấu</h3><p data-i="st.t3p">Sau năm 1954, rối nước được đưa vào đào tạo và biểu diễn chuyên nghiệp, lập các nhà hát và trường nghề.</p></div>
+      <div><div class="y" data-i="st.t4y">NGÀY NAY</div><h3 data-i="st.t4h">Đến với du khách</h3><p data-i="st.t4p">Các nhà hát ở Hà Nội và TP.HCM diễn thường xuyên, với nhạc và lời thoại trực tiếp, kèm phần giới thiệu cho khán giả quốc tế.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="eyebrow reveal" data-i="st.c_eye">Nghề rối</div>
+    <h2 class="reveal" style="margin:14px 0 28px" data-ih="st.c_h">Ba bước <em>thổi hồn vào gỗ</em></h2>
+    <div class="grid3 craft">
+      <div class="card reveal"><h3 data-i="st.c1h">Đục đẽo gỗ sung</h3><p data-i="st.c1p">Gỗ sung nhẹ, chịu nước, được đẽo thành thân, đầu, tay. Một con rối có thể nặng từ vài ký đến hơn chục ký.</p></div>
+      <div class="card reveal"><h3 data-i="st.c2h">Sơn &amp; thếp vàng</h3><p data-i="st.c2p">Nhiều lớp sơn bảo vệ gỗ trước nước, rồi tô màu đỏ, vàng, xanh. Nét mặt được vẽ để nhìn rõ từ xa, dưới ánh đèn.</p></div>
+      <div class="card reveal"><h3 data-i="st.c3h">Điều khiển dưới nước</h3><p data-i="st.c3p">Nghệ nhân đứng sau mành tre, ngâm mình trong nước, dùng sào và dây ngầm để rối đi, cúi chào, múa rồng, phun nước.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEU ================= -->
+<section class="page" id="p-teu">
+  <div class="wrap" style="padding-top:clamp(30px,5vw,64px)">
+    <div class="eyebrow" data-i="t.eye">Đại sứ di sản ảo</div>
+    <h1 style="margin:18px 0 16px;font-size:clamp(40px,6.4vw,92px)"><span>Chú Tễu</span><span class="dc">::</span></h1>
+    <p class="lead" data-i="t.lead">Nhân vật mở màn của mọi buổi rối nước, nay làm hướng dẫn viên cho bạn. Hỏi gì cũng được: rối làm bằng gì, ai điều khiển, tích trò nào vui nhất, xem ở đâu.</p>
+    <div class="tgrid">
+      <div class="tstage" id="tstage">
+        <div class="tag3d"><b>3D</b> · <span data-i="t.drag">Kéo để xoay · Chạm để gợn nước</span></div>
+        <canvas id="c3d" aria-label="Chú Tễu 3D"></canvas>
+        <div class="fallback" id="tFallback"></div>
+        <div class="acts">
+          <button class="tag" data-gest="wave"><span data-i="t.g1">Vẫy tay</span></button>
+          <button class="tag" data-gest="nod"><span data-i="t.g2">Gật đầu</span></button>
+          <button class="tag" data-gest="fan"><span data-i="t.g3">Vung quạt</span></button>
+        </div>
+      </div>
+      <div class="chat" id="chat">
+        <div class="chead"><div class="av" id="chatAv"></div><div><b>Chú Tễu</b><small id="chatMode">AI · Đại sứ di sản</small></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="comp" id="comp"><input id="cin" autocomplete="off" maxlength="300" placeholder="Hỏi chú Tễu về múa rối nước…" data-iph="t.ph"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></button></form>
+      </div>
+    </div>
+    <p class="tnote" data-i="t.note">Chú Tễu trả lời bằng AI nên có thể sai sót; giờ diễn và giá vé hãy xem ở trang Lịch diễn hoặc trang đặt vé chính thức.</p>
+  </div>
+</section>
+
+<!-- ================= SHOWS ================= -->
+<section class="page" id="p-shows">
+  <div class="wrap" style="padding-top:clamp(30px,5vw,64px)">
+    <div class="eyebrow" data-i="sh.eye">Nhà hát &amp; Lịch diễn</div>
+    <h1 style="margin:18px 0 16px;font-size:clamp(40px,6.4vw,92px)"><span data-i="sh.h1">Lịch diễn</span><span class="dc">::</span></h1>
+    <p class="lead" data-i="sh.lead">Hai địa chỉ xem múa rối nước tại TP. Hồ Chí Minh. Mỗi suất diễn kéo dài 45 phút. Bấm vào Google Maps để chỉ đường hoặc sang trang bán vé chính thức để chọn suất.</p>
+    <div class="today" id="today"><span class="dot"></span><span id="todayTxt"></span></div>
+    <div class="venues" id="venues"></div>
+    <div class="notice reveal" data-i="sh.note">Giờ diễn và giá vé được tổng hợp từ các nguồn công khai và có thể thay đổi theo ngày, mùa vụ, vở diễn hoặc kênh bán. Vui lòng kiểm tra trên trang đặt vé chính thức trước khi đến.</div>
+    <div class="tips">
+      <div class="card reveal"><div class="ico"><svg><use href="#i-clock"/></svg></div><h3 data-i="sh.k1h">Đến sớm 15 phút</h3><p data-i="sh.k1p">Để nhận vé, ổn định chỗ ngồi và chọn góc nhìn tốt nhất trước giờ mở màn.</p></div>
+      <div class="card reveal"><div class="ico"><svg><use href="#i-waves"/></svg></div><h3 data-i="sh.k2h">Hàng ghế đầu có thể bắn nước</h3><p data-i="sh.k2p">Rối quẫy nước khá mạnh ở các tích trò vui nhộn; hãy chuẩn bị tinh thần nếu ngồi gần sân khấu.</p></div>
+      <div class="card reveal"><div class="ico"><svg><use href="#i-hand"/></svg></div><h3 data-i="sh.k3h">Lời thoại tiếng Việt</h3><p data-i="sh.k3p">Hình ảnh và nhạc dễ hiểu; nhiều nhà hát có tờ giới thiệu bằng tiếng Anh. Hãy hỏi tại quầy vé.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap fgrid">
+    <div><a class="mlogo" href="#about" data-go="about" aria-label="Thủy Đình" style="margin-bottom:18px"><span class="c">T</span><span class="o">Đ</span></a><div class="big">Thủy Đình<span class="dc">::</span></div><p style="max-width:38ch;margin-top:10px" data-i="f.p">Không gian số tái hiện nghệ thuật múa rối nước Việt Nam bằng ngôn ngữ điện ảnh: nước đêm, sơn son, vàng đồng và hoa văn trống đồng.</p></div>
+    <div><h4 data-i="f.nav">Điều hướng</h4><a href="#about" data-go="about" data-i="nav.about">Giới thiệu</a><a href="#stories" data-go="stories" data-i="nav.stories">Câu chuyện</a><a href="#teu" data-go="teu" data-i="nav.teu">Chú Tễu</a><a href="#shows" data-go="shows" data-i="nav.shows">Lịch diễn</a></div>
+    <div><h4 data-i="f.more">Ghi chú</h4><p data-i="f.m1">Nhạc nền là giai điệu gốc ngũ cung, tổng hợp trực tiếp trên trình duyệt.</p></div>
+  </div>
+  <div class="strip" aria-hidden="true"><span>© 2026 THỦY ĐÌNH</span><span class="sp"></span><span id="ftLang">VI</span></div>
+</footer>
+
+<div class="presence" id="presence"><span class="dot"></span><span><span data-i="pr.t">Bạn ở thủy đình</span> <b id="pTime">00:00</b></span></div>
+
+<!-- search / command list -->
+<div id="pal" role="dialog" aria-label="Command palette">
+  <div class="pbox">
+    <input id="pin" placeholder="Tìm trang, tích trò, lệnh…" data-iph="pal.ph" autocomplete="off" spellcheck="false">
+    <ul id="plist"></ul>
+    <div class="pf"><span>↑↓</span><span>↵</span><span>esc</span></div>
+  </div>
+</div>
